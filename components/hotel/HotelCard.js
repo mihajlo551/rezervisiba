@@ -37,7 +37,7 @@ const HotelCard = ({ hotel }) => {
             </div>
       
             {/* Info ispod slike */}
-            <div className="flex flex-col justify-between gap-1 p-3 text-sm">
+            <div className="flex flex-col bg-background justify-between gap-1 p-3 text-sm">
               <h3 className="font-semibold">{hotel.title}</h3>
               <div className="text-primary/90">
                 {hotel.description.substring(0, 45)}...

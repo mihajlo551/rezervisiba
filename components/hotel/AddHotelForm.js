@@ -8,7 +8,6 @@ import axios from 'axios';
 import Image from 'next/image';
 import { Button } from '../ui/button';
 import { EyeIcon, Loader2, Pencil, PencilLine, Trash, XCircle, Terminal, Plus } from 'lucide-react';
-import useLocation from '@/hooks/useLocation';
 import { useToast } from '../ui/use-toast';
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
 import {
@@ -25,13 +24,6 @@ import { Separator } from '../ui/separator';
 import { Textarea } from '../ui/textarea';
 import { Checkbox } from '../ui/checkbox';
 import { UploadButton } from '../uploadthing';
-import {
-    Select,
-    SelectContent,
-    SelectItem,
-    SelectTrigger,
-    SelectValue
-} from "@/components/ui/select";
 
 import {
     Dialog,
@@ -83,16 +75,12 @@ const formSchema = z.object({
 const AddHotelForm = ({ hotel, params }) => {
     const [image, setImage] = useState(hotel?.image);
     const [imageIsDeleting, setImageIsDeleting] = useState(false);
-    const [states, setStates] = useState([]);
-    const [cities, setCities] = useState([]);
     const [isLoading, setIsLoading] = useState(false);
     const [isHotelDeleting, setIsHotelDeleting] = useState(false);
     const [open, setOpen] = useState(false)
 
     const { toast } = useToast();
     const router = useRouter();
-    const { getAllCountries, getCountryStates, getStateCities } = useLocation();
-    const countries = getAllCountries();
 
     const form = useForm({
         resolver: zodResolver(formSchema),
@@ -127,25 +115,6 @@ const AddHotelForm = ({ hotel, params }) => {
             });
         }
     }, [image]);
-
-   // useEffect(() => {
-   //     const selectedCountry = form.watch('country');
-   //     const countryStates = getCountryStates(selectedCountry);
-   //     if (countryStates) {
-   //         setStates(countryStates);
-   //     }
-   // }, [form.watch('country')]);
-
-   // useEffect(() => {
-   //     const selectedCountry = form.watch('country');
-   //     const selectedState = form.watch('state');
-   //     const stateCities = getStateCities(selectedCountry, selectedState);
-   //     if (stateCities) {
-   //         setCities(stateCities);
-   //     }
-   // }, [form.watch('country'), form.watch('state')]);
-
-
 
     function onSubmit  (values)  {
         setIsLoading(true);

@@ -2,11 +2,9 @@
 
 import { UserButton, useAuth } from "@clerk/nextjs";
 import Container from "../Container";
-import Image from "next/image";
 import { useRouter } from 'next/navigation'
 import { Button } from "../ui/button";
 import SearchInput from "../SearchInput";
-import { ModeToggle } from "../Theme-toggle";
 import { NavMenu } from "./NavMenu";
 
 export const NavBar = () => {
@@ -15,7 +13,7 @@ export const NavBar = () => {
     const { userId } = useAuth()
 
 
-    return (<div className="sticky top-0 border border-b-primary/10">
+    return (<div className="sticky bg-background top-0 border border-b-primary/10">
         
         <Container>
             <div className="flex justify-between items-center">
@@ -26,7 +24,6 @@ export const NavBar = () => {
                 <SearchInput/>
                 <div className="flex gap-3 items-center">
                     <div>
-                        <ModeToggle/>
                         <NavMenu/>
                     </div>
                     <UserButton afterSignOutUrl="/" />
